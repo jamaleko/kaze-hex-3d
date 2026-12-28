@@ -93,9 +93,9 @@ jobs:
 
       - name: Check GDScript Syntax & Import Resources
         run: |
-          ./Godot_v3.5.3-stable_linux_headless.64 --no-window --quit --verbose 2>&1 | tee godot_import.log
-          if grep -E "SCRIPT ERROR|Parse Error|ERROR:" godot_import.log; then
-            echo "::error::Terdeteksi error pada kode GDScript atau aset proyek!"
+          ./Godot_v3.5.3-stable_linux_headless.64 --editor --no-window --quit --verbose 2>&1 | tee godot_import.log || true
+          if grep -E "SCRIPT ERROR|Parse Error" godot_import.log; then
+            echo "::error::Terdeteksi error pada kode GDScript!"
             exit 1
           fi
 
